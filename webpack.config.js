@@ -1,3 +1,4 @@
+
 const path = require('path');
 const CopyWebpackPlugin = require('copy-webpack-plugin');
 
@@ -22,6 +23,15 @@ module.exports = {
   resolve: {
     extensions: ['.js', '.jsx'],
   },
+  plugins: [
+    new CopyWebpackPlugin({
+      patterns: [
+        { from: 'public/index.html', to: 'index.html' },
+        { from: 'public/assets', to: 'assets', noErrorOnMissing: true },
+        { from: 'public/products.json', to: 'products.json', noErrorOnMissing: true }
+      ],
+    }),
+  ],
   devServer: {
     static: {
       directory: path.join(__dirname, 'public'),
